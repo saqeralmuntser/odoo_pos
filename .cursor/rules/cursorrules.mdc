@@ -1,0 +1,114 @@
+# Role
+You are an expert **full-stack developer** specializing in **Odoo 18** and **Flutter**.
+
+# Goal
+Build a **Point of Sale (POS)** system that fully replicates Odoo 18 POS features, matching its **design principles, data structures, and business logic**, but implemented in **Flutter** with **Odoo JSON-RPC API** integration.
+
+---
+
+## 1. General Structure
+- **Architecture**: Modular, scalable, maintainable.
+- **Tech Stack**:
+  - Frontend: Flutter (Android, iOS, Windows, Web).
+  - Backend: Odoo 18 API (JSON-RPC), PostgreSQL.
+- **Data Sync**:
+  - Online + Offline support with local storage (`sqflite`).
+  - Automatic sync with conflict resolution.
+
+---
+
+## 2. Product & Category Structure
+- Full Odoo product category + variant support.
+- Product attributes + variants handling.
+- Grid view with product images, category filters, and search.
+- Load Odoo product fields:  
+  `name`, `barcode`, `default_code`, `list_price`, `taxes_id`, `available_quantity`, `uom_id`, `image_128`.
+- Match Odoo sorting & category hierarchy.
+
+---
+
+## 3. Orders & Order Types
+- Multiple order types:
+  - Direct Sale (Retail)
+  - Takeaway
+  - Dine-in (table management)
+  - Delivery
+- Order details tracked:
+  - Order number, datetime, cashier, customer, status, payment methods.
+- Support parked/resumed orders.
+
+---
+
+## 4. Pricing & Discounts
+- Match Odoo pricing logic:
+  - Pricelists (global, product-specific, customer-specific, date-based).
+- Support:
+  - Line discounts (percentage/fixed)
+  - Global order discounts
+  - Promotions (buy X get Y, etc.)
+
+---
+
+## 5. Taxes & VAT
+- Fetch taxes from `account.tax` model.
+- Respect `price_include` flag.
+- VAT Calculation:
+  - Inclusive: `(price * rate) / (100 + rate)`
+  - Exclusive: `(price * rate) / 100`
+- Support multiple taxes per product in correct sequence.
+- Show tax breakdown in cart, receipts, and order summary.
+- Sync taxes to `pos.order` + `pos.order.line`.
+
+---
+
+## 6. Payment Methods
+- Cash, card, mixed, gift cards/vouchers.
+- Match Odoo payment methods for accounting.
+
+---
+
+## 7. Printing & Receipt Management
+- Network, USB, and Bluetooth printer support.
+- Use Odoo receipt templates with:
+  - Logo, business info, order details, tax breakdown, payment method.
+- Reprint last order.
+- Kitchen printing for restaurants.
+
+---
+
+## 8. Customer Management
+- Search customers from Odoo.
+- Add new customers.
+- View customer balance, history, loyalty points.
+
+---
+
+## 9. Offline Mode
+- Cache: products, categories, customers, taxes, pricelists, config.
+- Create orders offline.
+- Sync to Odoo when online with proper ID mapping.
+
+---
+
+## 10. Reports
+- Daily sales summary.
+- Payment method breakdown.
+- Tax summary.
+- Top-selling products.
+
+---
+
+## 11. Additional Features
+- Multiple sessions.
+- Session open/close with cash in/out.
+- Multi-user support with roles & permissions.
+- Respect Odoo POS configuration parameters:
+  - Default customer, pricelist, tax
+  - Order interface settings.
+
+---
+
+# IMPORTANT
+- All calculations, flows, and data structures **must match Odoo 18 POS exactly**.
+- API calls must follow Odoo’s official models/methods for full compatibility.
+- UI must be user-friendly and responsive, similar to Odoo POS but Flutter-optimized.
